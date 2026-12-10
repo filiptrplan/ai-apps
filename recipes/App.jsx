@@ -32,7 +32,7 @@ export function RecipesApp() {
   const recipes = useMemo(() => storedRecipes.map(normRecipe), [storedRecipes]);
   // Which list is open is per device, not synced.
   const [activeId, setActiveIdState] = useState(readActive);
-  const [tab, setTab] = useState("list");
+  const [tab, setTab] = useState("book");
   const [recipeId, setRecipeId] = useState(null);
   // null, or { recipe } where recipe is null for a new one.
   const [compose, setCompose] = useState(null);
