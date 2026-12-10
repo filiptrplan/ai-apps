@@ -193,7 +193,7 @@ export function Compose({ initial, session, onCancel, onSave, onDelete }) {
   }
 
   return (
-    <main className="ra-screen ra-slide">
+    <main className="ra-screen ra-slide ra-compose">
       <div className="ra-compose-bar">
         <button className="ra-text-btn" onClick={onCancel}>Cancel</button>
         <button className={`ra-pill-btn${canSave ? " accent" : ""}`} disabled={!canSave} onClick={save}>

@@ -182,6 +182,24 @@ export function RecipesApp() {
     showToast("Recipe deleted");
   }
 
+  // Escape closes an open recipe (handy with a keyboard on desktop), unless
+  // you're typing in a field.
+  useEffect(() => {
+    if (tab !== "book" || !recipe || compose) return;
+    const onKey = (e) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (e.target.closest && e.target.closest("input, textarea")) return;
+      setRecipeId(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [tab, recipe, compose]);
+
+  function newRecipe() {
+    setTab("book");
+    setCompose({ recipe: null });
+  }
+
   function switchTab(k) {
     // Tapping Notebook again goes back to the recipe index.
     if (k === "book" && tab === "book") {
@@ -268,6 +286,27 @@ export function RecipesApp() {
       )}
       {screen}
       {toast && <div className="ra-toast" role="status">{toast}</div>}
+      {/* Desktop only (CSS hides it on phones): a left rail in place of the bottom nav. */}
+      <nav className="ra-side" aria-label="Recipes">
+        <div className="ra-side-brand">
+          <img src="./recipes/icon-192.png" alt="" />
+          Recipes
+        </div>
+        {[
+          ["list", "Shopping list", list.items.filter((i) => !i.checked).length],
+          ["book", "Notebook", recipes.length],
+        ].map(([k, label, n]) => (
+          <button key={k} className={tab === k ? "on" : ""} onClick={() => switchTab(k)} aria-current={tab === k ? "page" : undefined}>
+            <span className="ra-nav-dot" />
+            {label}
+            {n > 0 && <span className="ra-side-count">{n}</span>}
+          </button>
+        ))}
+        <button className="ra-side-new" onClick={newRecipe}>
+          <span>+</span>New recipe
+        </button>
+        <a className="ra-side-foot" href="./">‹ All apps</a>
+      </nav>
       <nav className="ra-nav">
         {[["list", "List"], ["book", "Notebook"]].map(([k, label]) => (
           <button key={k} className={tab === k ? "on" : ""} onClick={() => switchTab(k)} aria-current={tab === k ? "page" : undefined}>

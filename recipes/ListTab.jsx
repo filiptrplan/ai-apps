@@ -325,58 +325,67 @@ export function ListTab({ lists, list, setActive, setLists, updateItems, queueMe
         <button className="ra-chip dashed" onClick={addList}>+ New list</button>
       </div>
 
-      <form className="ra-add" onSubmit={addItem}>
-        <input value={addDraft} onChange={(e) => setAddDraft(e.target.value)} placeholder="Add an item, e.g. 2 Lemons" aria-label="New item" />
-        <button type="submit" aria-label="Add item">+</button>
-      </form>
+      {/* Two columns on desktop: what's left to get, and the cart beside it. */}
+      <div className="ra-list-cols">
+        <div className="ra-list-main">
+          <form className="ra-add" onSubmit={addItem}>
+            <input value={addDraft} onChange={(e) => setAddDraft(e.target.value)} placeholder="Add an item, e.g. 2 Lemons" aria-label="New item" />
+            <button type="submit" aria-label="Add item">+</button>
+          </form>
 
-      <div className="ra-section-head">
-        <span>{todo.length ? `${todo.length} to get` : "All set"}</span>
-        <span className="ra-section-btns">
-          {todo.length > 0 && !price && (
-            <button
-              className="ra-small-btn"
-              disabled={!session}
-              title={session ? undefined : "Sign in on the home page to estimate prices"}
-              onClick={estimate}
-            >
-              Estimate cost
-            </button>
-          )}
-          {list.items.length > 0 && (
-            <button
-              className={`ra-small-btn${confirmClear ? " confirm" : ""}`}
-              onClick={clearAll}
-              onBlur={() => setConfirmClear(false)}
-            >
-              {confirmClear ? "Tap again to clear" : "Clear list"}
-            </button>
-          )}
-        </span>
-      </div>
-      {!price && todo.length > 0 && <TierPicker tier={tier} setTier={setTier} />}
-      {price && (
-        <PriceBreakdown
-          est={price}
-          stale={!price.loading && price.key !== estimateKey(priceItems, tier)}
-          tier={tier}
-          setTier={setTier}
-          onRefresh={estimate}
-          onClose={() => setPrice(() => null)}
-        />
-      )}
-      <div>{todo.map((i) => renderRow(i, true))}</div>
-      {todo.length === 0 && <p className="ra-empty">Nothing left to get.</p>}
-
-      {done.length > 0 && (
-        <>
-          <div className="ra-section-head cart">
-            <span>In the cart · {done.length}</span>
-            <button className="ra-small-btn" onClick={clearDone}>Clear</button>
+          <div className="ra-section-head">
+            <span>{todo.length ? `${todo.length} to get` : "All set"}</span>
+            <span className="ra-section-btns">
+              {todo.length > 0 && !price && (
+                <button
+                  className="ra-small-btn"
+                  disabled={!session}
+                  title={session ? undefined : "Sign in on the home page to estimate prices"}
+                  onClick={estimate}
+                >
+                  Estimate cost
+                </button>
+              )}
+              {list.items.length > 0 && (
+                <button
+                  className={`ra-small-btn${confirmClear ? " confirm" : ""}`}
+                  onClick={clearAll}
+                  onBlur={() => setConfirmClear(false)}
+                >
+                  {confirmClear ? "Tap again to clear" : "Clear list"}
+                </button>
+              )}
+            </span>
           </div>
-          {done.map((i) => renderRow(i, false))}
-        </>
-      )}
+          {!price && todo.length > 0 && <TierPicker tier={tier} setTier={setTier} />}
+          {price && (
+            <PriceBreakdown
+              est={price}
+              stale={!price.loading && price.key !== estimateKey(priceItems, tier)}
+              tier={tier}
+              setTier={setTier}
+              onRefresh={estimate}
+              onClose={() => setPrice(() => null)}
+            />
+          )}
+          <div>{todo.map((i) => renderRow(i, true))}</div>
+          {todo.length === 0 && <p className="ra-empty">Nothing left to get.</p>}
+        </div>
+
+        <div className="ra-list-side">
+          {done.length > 0 ? (
+            <>
+              <div className="ra-section-head cart">
+                <span>In the cart · {done.length}</span>
+                <button className="ra-small-btn" onClick={clearDone}>Clear</button>
+              </div>
+              {done.map((i) => renderRow(i, false))}
+            </>
+          ) : (
+            <p className="ra-cart-hint">Ticked items land here, in the cart.</p>
+          )}
+        </div>
+      </div>
     </main>
   );
 }

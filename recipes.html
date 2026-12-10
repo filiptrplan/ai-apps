@@ -239,6 +239,71 @@
     .ra-nav button.on{font-weight:600;color:var(--ink)}
     .ra-nav-dot{width:4px;height:4px;border-radius:2px;background:transparent;transition:width .2s}
     .ra-nav button.on .ra-nav-dot{width:20px;background:var(--dot)}
+
+    /* Desktop: a left rail instead of the bottom nav, wider screens and
+       two-column recipe and list views. Phones never see any of this. */
+    .ra-side,.ra-cart-hint{display:none}
+    @media (min-width:960px){
+      :root{--nav-h:0px;--side-w:236px;--pad-x:48px}
+      .ra{max-width:none;margin:0;padding:0 0 0 var(--side-w)}
+      .ra-nav{display:none}
+      .ra-side{position:fixed;top:0;bottom:0;left:0;z-index:15;width:var(--side-w);display:flex;flex-direction:column;gap:4px;padding:28px 16px 22px;border-right:1px solid var(--line);background:var(--nav-bg)}
+      .ra-side-brand{display:flex;align-items:center;gap:10px;padding:0 10px 22px;font-size:20px;font-weight:700;letter-spacing:-0.02em}
+      .ra-side-brand img{width:32px;height:32px;border-radius:9px}
+      .ra-side button{height:42px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);font-size:15px;text-align:left}
+      .ra-side button:hover{color:var(--ink)}
+      .ra-side button.on{background:var(--surface);border-color:var(--line);color:var(--ink);font-weight:600}
+      .ra-side .ra-nav-dot{width:6px;height:6px;border-radius:3px;background:var(--line)}
+      .ra-side button.on .ra-nav-dot{width:6px;background:var(--dot)}
+      .ra-side-count{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}
+      .ra-side .ra-side-new{margin-top:14px;justify-content:center;gap:6px;border:none;border-radius:var(--pill);background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:600}
+      .ra-side .ra-side-new:hover{color:var(--accent-ink);filter:brightness(.97)}
+      .ra-side-new span{font-size:20px;line-height:1}
+      .ra-side-foot{margin-top:auto;padding:8px 12px;font-size:13px;color:var(--muted);text-decoration:none}
+      .ra-side-foot:hover{color:var(--ink)}
+
+      .ra-screen{max-width:1120px;margin:0 auto;padding:40px var(--pad-x) 64px}
+      .ra-screen.ra-compose{max-width:780px}
+      .ra-eyebrow a{display:none}
+      .ra-title{font-size:44px}
+      .ra-chips{margin:20px 0 0;padding:0;flex-wrap:wrap}
+      .ra-conflict{padding:10px var(--pad-x)}
+      .ra-conflict span{flex:1 1 auto}
+      .ra-toast{left:calc(50% + var(--side-w) / 2);bottom:28px}
+
+      /* Notebook: a wide featured card and a denser grid. */
+      .ra-search{max-width:460px}
+      .ra-card{transition:transform .15s ease,box-shadow .15s ease}
+      .ra-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(30,42,27,.35)}
+      .ra-card.featured{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:24px}
+      .ra-card.featured .ra-ph{height:320px}
+      .ra-card.featured .ra-card-body{display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+      .ra-card.featured .ra-card-title{font-size:34px}
+      .ra-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:18px}
+      .ra-card .ra-ph{height:150px}
+      .ra-card-body{padding:14px 16px 16px}
+
+      /* Recipe: photo as a rounded banner, ingredients in a sticky left column. */
+      .ra-detail{max-width:1120px;margin:0 auto;padding:32px var(--pad-x) 64px}
+      .ra-detail-ph{height:150px;padding:16px;border-radius:var(--r);overflow:hidden}
+      .ra-detail-ph.has-photo{height:360px}
+      .ra-detail-body{padding:28px 0 0}
+      .ra-title.detail{font-size:44px}
+      .ra-detail-cols{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:56px;align-items:start}
+      .ra-detail-ings{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:thin;padding-bottom:8px}
+      .ra-detail-method>.ra-method-head:first-child{margin-top:24px}
+      .ra-steps{gap:22px}
+      .ra-steps p,.ra-notes{font-size:16px;line-height:1.6;max-width:68ch}
+
+      /* List: what's left to get on the left, the cart on the right. */
+      .ra-list-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:48px;align-items:start}
+      .ra-list-side{position:sticky;top:24px;margin-top:22px;padding:4px 18px 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+      .ra-list-side .ra-section-head.cart{margin-top:12px}
+      .ra-list-side .ra-row:last-child{border-bottom:none}
+      .ra-cart-hint{display:block;padding:18px 0 12px;font-size:14px;color:var(--muted)}
+      .ra-row.drag:hover{background:var(--surface)}
+      .ra-row.dragging{background:var(--surface)}
+    }
   </style>
 </head>
 <body>
