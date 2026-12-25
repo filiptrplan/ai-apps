@@ -96,8 +96,12 @@ services:
       - "127.0.0.1:${APP_PORT:-8090}:8090"
     volumes:
       - ${DATA_DIR:-/home/filip/container-data/ai-apps}/storage:/data/storage
-    # `internal` for the database; `default` for the internet (Pocket ID, AI APIs).
-    networks: [internal, default]
+    # `internal` for the database; `default` for the internet (Pocket ID, AI APIs);
+    # `edge` for the wildcard proxy that serves the labelled hostname.
+    networks: [internal, default, edge]
+    labels:
+      caddy: http://apps.trplan.si
+      caddy.reverse_proxy: "{{upstreams 8090}}"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/api/health"]
       interval: 30s
@@ -114,3 +118,5 @@ services:
 networks:
   internal:
     internal: true
+  edge:
+    external: true
