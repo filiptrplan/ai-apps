@@ -92,12 +92,10 @@ services:
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       VAPID_SUBJECT: ${VAPID_SUBJECT:-}
-    ports:
-      - "127.0.0.1:${APP_PORT:-8090}:8090"
     volumes:
       - ${DATA_DIR:-/home/filip/container-data/ai-apps}/storage:/data/storage
     # `internal` for the database; `default` for the internet (Pocket ID, AI APIs);
-    # `edge` for the wildcard proxy that serves the labelled hostname.
+    # `edge` for the wildcard proxy that serves the labelled hostname. No host port.
     networks: [internal, default, edge]
     labels:
       caddy: http://apps.trplan.si
